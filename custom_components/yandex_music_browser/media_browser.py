@@ -281,6 +281,10 @@ def sanitize_thumbnail_uri(
     :param preferred_resolution: (optional) Preferred thumbnail resolution (if applicable)
     :return: None
     """
+    # Preserve private JPEG Data URI thumbnails.
+    if thumbnail.startswith("data:image/jpeg;base64,"):
+        return thumbnail
+
     if thumbnail == THUMBNAIL_EMPTY_IMAGE:
         return thumbnail
 
